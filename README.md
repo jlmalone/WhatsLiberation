@@ -114,3 +114,16 @@ Submit pull requests or open issues on GitHub to get involved.
 
 ## Vision
 `WhatsLiberation` is more than a tool—it’s a challenge to rethink how we interact with closed ecosystems using open-source ingenuity. Join the journey to liberate your WhatsApp data!
+## Offline transcript projection
+
+`WhatsAppTranscript.project` accepts decoded text from an owner-provided WhatsApp
+export, an Android or iOS header layout, and an explicit timestamp format. Each
+recognized event retains its source range and links to the preceding event in
+export order. Preserve the original artifact bytes separately. This projection
+does not read a file, access a device, or write to Moneo.
+
+Export headers are inferred from text, so a continuation that looks exactly like
+a header is ambiguous. The projection does not establish stable provider message
+IDs, reply links, attachment coverage, or an inventory of all account chats.
+Moneo intake needs encrypted custody of original text and media, source-scoped
+identities, and reconciliation against a separately acquired chat inventory.
