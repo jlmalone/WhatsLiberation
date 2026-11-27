@@ -127,3 +127,11 @@ a header is ambiguous. The projection does not establish stable provider message
 IDs, reply links, attachment coverage, or an inventory of all account chats.
 Moneo intake needs encrypted custody of original text and media, source-scoped
 identities, and reconciliation against a separately acquired chat inventory.
+
+For an English Android export with a month-first 12-hour clock, use
+`gradle inspectExport --args="ANDROID 'M/d/uu, h:mm a' /absolute/path/export.zip"`.
+Choose the date and clock pattern that matches the source. The preview prints
+the original artifact SHA-256, recognized event count, and count of other files.
+ZIP preview requires exactly one TXT entry and applies size and entry limits.
+It consumes entry streams without extracting files. The other-file count
+measures ZIP contents and does not prove that the conversation's media is complete.

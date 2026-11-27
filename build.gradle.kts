@@ -27,3 +27,10 @@ tasks.test {
 kotlin {
     jvmToolchain(23)
 }
+
+tasks.register<JavaExec>("inspectExport") {
+    group = "verification"
+    description = "Preview an owner-supplied WhatsApp TXT or ZIP with aggregate output."
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass.set("vision.salient.export.InspectExportKt")
+}
